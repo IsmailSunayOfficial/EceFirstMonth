@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>С любов към Едже ❤️</title>
+  <link rel="icon" href="4-dekemvri.jpg">
+  <link rel="apple-touch-icon" href="4-dekemvri.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --cream:#fbf7f2;
+      --paper:#fffdfa;
+      --ink:#382b2b;
+      --muted:#806d68;
+      --rose:#c87578;
+      --rose2:#e8b8b2;
+      --gold:#c9a477;
+      --line:#eadbd0;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:var(--cream);
+      color:var(--ink);
+      font-family:"DM Sans",sans-serif;
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    .serif{font-family:"Playfair Display",serif}
+
+    /* Floating background hearts */
+    .bg-hearts{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:0;
+      overflow:hidden;
+    }
+    .bg-heart{
+      position:absolute;
+      bottom:-40px;
+      color:var(--rose);
+      opacity:0;
+      animation:rise linear infinite;
+      font-size:14px;
+      filter:blur(0.2px);
+    }
+    @keyframes rise{
+      0%{transform:translateY(0) rotate(0deg) scale(0.6);opacity:0}
+      10%{opacity:.35}
+      90%{opacity:.2}
+      100%{transform:translateY(-110vh) rotate(360deg) scale(1.1);opacity:0}
+    }
+
+    /* Navigation */
+    nav{
+      position:sticky;
+      top:0;
+      z-index:10;
+      background:#fbf7f2ee;
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid #eadbd099;
+    }
+    .navin{
+      max-width:1100px;
+      margin:auto;
+      padding:14px 22px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+    .brand{
+      font-family:"Playfair Display";
+      font-size:19px;
+      color:var(--rose);
+      font-weight:700;
+      transition:transform .3s ease;
+      flex-shrink:0;
+    }
+    .brand:hover{transform:scale(1.04)}
+    .nav-center{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex:1;
+    }
+    .music-btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      border:1px solid #e0c4b8;
+      background:#fffaf6;
+      color:var(--rose);
+      font:600 12px "DM Sans";
+      padding:8px 16px;
+      border-radius:99px;
+      cursor:pointer;
+      transition:transform .25s ease,background .25s,box-shadow .25s;
+      box-shadow:0 4px 14px #c8757820;
+    }
+    .music-btn:hover{
+      transform:translateY(-1px);
+      background:#fff5f0;
+      box-shadow:0 6px 18px #c8757830;
+    }
+    .music-btn .icon{
+      font-size:14px;
+      line-height:1;
+    }
+    .music-btn.playing{
+      background:linear-gradient(100deg,#bd6c70,#d58e83);
+      color:#fff;
+      border-color:transparent;
+    }
+    .music-btn.playing .icon{animation:spinNote 2s linear infinite}
+    @keyframes spinNote{
+      0%{transform:rotate(0deg)}
+      100%{transform:rotate(360deg)}
+    }
+    .navlinks{
+      display:flex;
+      gap:20px;
+      font-size:13px;
+      color:var(--muted);
+      flex-shrink:0;
+    }
+    .navlinks a{
+      position:relative;
+      transition:color .25s;
+    }
+    .navlinks a::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:-3px;
+      width:0;
+      height:1.5px;
+      background:var(--rose);
+      transition:width .3s ease;
+    }
+    .navlinks a:hover{color:var(--rose)}
+    .navlinks a:hover::after{width:100%}
+
+    /* Hero */
+    .hero{
+      position:relative;
+      min-height:670px;
+      padding:90px 20px 70px;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      background:
+              radial-gradient(ellipse at 18% 20%,#e8c8b655,transparent 35%),
+              radial-gradient(ellipse at 85% 72%,#d9b7a655,transparent 38%),
+              linear-gradient(145deg,#fbf7f2,#f4e9e1);
+      z-index:1;
+    }
+    .hero-inner{max-width:850px;position:relative}
+    .eyebrow{
+      display:inline-block;
+      border:1px solid #d9b99188;
+      background:#ffffffa8;
+      padding:9px 16px;
+      border-radius:99px;
+      color:var(--muted);
+      font-size:12px;
+      letter-spacing:.08em;
+      animation:fadeUp .8s ease both;
+    }
+    .hero h1{
+      font:700 clamp(42px,7vw,76px)/1.08 "Playfair Display";
+      margin:22px 0 15px;
+      letter-spacing:-.03em;
+      animation:fadeUp .9s .1s ease both;
+    }
+    .hero h1 span{
+      display:block;
+      color:var(--rose);
+      font:600 clamp(24px,4vw,39px)/1.3 "Playfair Display";
+      margin-bottom:13px;
+    }
+    .subtitle{
+      color:var(--muted);
+      font-size:15px;
+      line-height:1.9;
+      animation:fadeUp 1s .2s ease both;
+    }
+    .timer{
+      margin:35px auto 0;
+      max-width:690px;
+      padding:26px;
+      border:1px solid #dfc7ae88;
+      border-radius:28px;
+      background:#fffdfae8;
+      box-shadow:0 18px 50px #65483b12;
+      animation:fadeUp 1.1s .3s ease both;
+      transition:transform .4s ease,box-shadow .4s ease;
+    }
+    .timer:hover{
+      transform:translateY(-4px);
+      box-shadow:0 22px 55px #65483b18;
+    }
+    .timer-label{
+      font-size:11px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      color:var(--muted);
+      margin-bottom:17px;
+    }
+    .digits{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:10px;
+    }
+    .digit{
+      background:#f8f0e9;
+      border:1px solid #eadbd0;
+      border-radius:17px;
+      padding:15px 7px;
+      transition:transform .3s ease,background .3s;
+    }
+    .digit:hover{
+      transform:scale(1.05);
+      background:#f5e8e0;
+    }
+    .digit strong{
+      display:block;
+      font:700 clamp(28px,5vw,43px) "Playfair Display";
+      color:var(--rose);
+    }
+    .digit small{
+      font-size:10px;
+      letter-spacing:.13em;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+    .met{
+      margin-top:19px;
+      padding-top:15px;
+      border-top:1px solid var(--line);
+      font-size:12px;
+      color:var(--muted);
+    }
+    .scroll{
+      display:inline-block;
+      margin-top:27px;
+      color:var(--rose);
+      font-size:13px;
+      animation:bounce 2.2s infinite;
+    }
+    @keyframes bounce{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(6px)}
+    }
+    @keyframes fadeUp{
+      from{opacity:0;transform:translateY(18px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    /* Sections */
+    section{padding:85px 22px;position:relative;z-index:1;scroll-margin-top:70px}
+    .wrap{max-width:1080px;margin:auto}
+    #top{scroll-margin-top:0}
+    .section-head{text-align:center;max-width:650px;margin:0 auto 38px}
+    .kicker{
+      font-size:11px;
+      letter-spacing:.2em;
+      text-transform:uppercase;
+      color:var(--rose);
+      font-weight:700;
+    }
+    .section-head h2{
+      font:600 clamp(34px,5vw,49px) "Playfair Display";
+      margin:9px 0;
+    }
+    .section-head p{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.8;
+    }
+
+    /* Calendar */
+    .calendar-section{background:#f5ece5}
+    .month-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:22px;
+      align-items:start;
+    }
+    .month{
+      background:var(--paper);
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:22px;
+      box-shadow:0 10px 35px #6043330a;
+      transition:transform .35s ease,box-shadow .35s ease;
+    }
+    .month:hover{
+      transform:translateY(-4px);
+      box-shadow:0 16px 40px #60433314;
+    }
+    .month-title{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:16px;
+    }
+    .month-title h3{
+      font:600 25px "Playfair Display";
+      margin:0;
+    }
+    .month-title span{color:var(--rose);font-size:12px}
+    .week,.days{
+      display:grid;
+      grid-template-columns:repeat(7,1fr);
+      gap:6px;
+    }
+    .week div{
+      text-align:center;
+      color:#a38d83;
+      font-size:10px;
+      padding:7px 0;
+    }
+    .day{
+      position:relative;
+      min-height:66px;
+      border-radius:12px;
+      background:#faf6f1;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:4px;
+      color:#78645e;
+      font-size:13px;
+      transition:transform .25s ease;
+    }
+    .day.empty{background:transparent}
+    .day.event{
+      background:#f5e1dc;
+      border:1px solid #e8c1ba;
+      color:#8f4f52;
+      cursor:pointer;
+      font-weight:700;
+      transition:transform .25s ease,box-shadow .25s ease;
+    }
+    .day.event:hover{
+      transform:translateY(-4px) scale(1.03);
+      box-shadow:0 10px 22px #9d5c5228;
+    }
+    .day .heart{font-size:11px;color:var(--rose)}
+    .day .event-label{
+      font-size:8px;
+      font-weight:600;
+      max-width:100%;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+      padding:0 2px;
+    }
+    .calendar-note{
+      text-align:center;
+      color:var(--muted);
+      font-size:12px;
+      margin:18px 0 0;
+    }
+
+    /* Unified Gallery */
+    .gallery-section{background:var(--cream)}
+    .photo-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+      gap:18px;
+    }
+    .photo-slot{
+      position:relative;
+      aspect-ratio:1/1.15;
+      border-radius:18px;
+      overflow:hidden;
+      background:linear-gradient(145deg,#fffaf6,#f1dfd8);
+      border:1px solid var(--line);
+      box-shadow:0 12px 30px #4e32200d;
+      cursor:default;
+      transition:transform .35s ease,box-shadow .35s ease;
+    }
+    .photo-slot:hover{
+      transform:translateY(-6px) scale(1.02);
+      box-shadow:0 18px 40px #4e322018;
+    }
+    .photo-slot .inner{
+      width:100%;
+      height:100%;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:16px;
+      color:#a27c75;
+      background:
+              radial-gradient(circle at 30% 25%,#fff9,#fff0 40%),
+              linear-gradient(145deg,#ead1c6,#c98782);
+      position:relative;
+    }
+    .photo-slot .inner::before,
+    .photo-slot .inner::after{
+      content:"♡";
+      position:absolute;
+      color:#ffffff44;
+      font-size:90px;
+      pointer-events:none;
+    }
+    .photo-slot .inner::before{left:-12px;top:-20px}
+    .photo-slot .inner::after{right:-12px;bottom:-40px}
+    .photo-slot .symbol{
+      font-size:36px;
+      z-index:1;
+      margin-bottom:8px;
+      animation:pulse 2.8s ease-in-out infinite;
+    }
+    .photo-slot strong{
+      font:600 15px "Playfair Display";
+      color:#fff;
+      z-index:1;
+      text-shadow:0 1px 4px #0003;
+    }
+    .photo-slot small{
+      font-size:11px;
+      color:#fff9;
+      margin-top:6px;
+      z-index:1;
+    }
+    @keyframes pulse{
+      0%,100%{transform:scale(1)}
+      50%{transform:scale(1.12)}
+    }
+
+    /* When real photos are added later, use this class on an img inside .photo-slot */
+    .photo-slot img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transition:transform .5s ease;
+    }
+    .photo-slot:hover img{transform:scale(1.06)}
+
+    /* Letter */
+    .letter-section{background:linear-gradient(180deg,#f5ece5,#fbf7f2)}
+    .letter{
+      max-width:800px;
+      margin:auto;
+      padding:clamp(25px,5vw,55px);
+      background:repeating-linear-gradient(to bottom,#fffdfa 0,#fffdfa 34px,#f2e7dd 35px);
+      border:1px solid #e5cdb6;
+      border-radius:25px;
+      box-shadow:0 20px 55px #65483b12;
+      transition:transform .4s ease,box-shadow .4s ease;
+    }
+    .letter:hover{
+      transform:translateY(-3px);
+      box-shadow:0 26px 60px #65483b18;
+    }
+    .letter .seal{
+      width:48px;
+      height:48px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:#f4e2df;
+      color:var(--rose);
+      font-size:22px;
+      margin-bottom:25px;
+      animation:pulse 3s ease-in-out infinite;
+    }
+    .letter p{
+      font-size:15px;
+      line-height:2;
+      color:#51413e;
+      margin:0 0 20px;
+    }
+    .sign{
+      border-top:1px solid #e8d6c6;
+      padding-top:20px;
+      margin-top:25px;
+      display:flex;
+      justify-content:space-between;
+      color:var(--rose);
+      font:italic 22px "Playfair Display";
+    }
+
+    /* Footer + Hug button */
+    footer{padding:45px 20px 65px;text-align:center;position:relative;z-index:1}
+    .final-card{
+      max-width:650px;
+      margin:auto;
+      padding:35px 25px;
+      background:white;
+      border:1px solid var(--line);
+      border-radius:25px;
+      box-shadow:0 12px 35px #6043330d;
+      transition:transform .35s ease,box-shadow .35s ease;
+    }
+    .final-card:hover{
+      transform:translateY(-3px);
+      box-shadow:0 18px 45px #60433314;
+    }
+    .final-card h2{
+      font:600 29px "Playfair Display";
+      margin:0 0 20px;
+    }
+    .love-btn{
+      position:relative;
+      border:0;
+      border-radius:99px;
+      padding:16px 30px;
+      background:linear-gradient(100deg,#bd6c70,#d58e83);
+      color:white;
+      font:600 15px "DM Sans";
+      cursor:pointer;
+      box-shadow:0 8px 22px #bd6c7033;
+      overflow:hidden;
+      transition:transform .25s ease,filter .25s ease,box-shadow .25s ease;
+    }
+    .love-btn::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(120deg,transparent 30%,#ffffff55 50%,transparent 70%);
+      transform:translateX(-120%);
+      transition:transform .6s ease;
+    }
+    .love-btn:hover{
+      filter:brightness(1.08);
+      transform:translateY(-3px) scale(1.03);
+      box-shadow:0 12px 28px #bd6c7044;
+    }
+    .love-btn:hover::before{transform:translateX(120%)}
+    .love-btn:active{transform:translateY(0) scale(.98)}
+    .love-btn.pulse-once{
+      animation:btnPulse .6s ease;
+    }
+    @keyframes btnPulse{
+      0%{transform:scale(1)}
+      40%{transform:scale(1.12)}
+      100%{transform:scale(1)}
+    }
+    #love-message{
+      color:var(--rose);
+      margin-top:20px;
+      font-weight:600;
+      opacity:0;
+      transform:translateY(8px);
+      transition:opacity .5s ease,transform .5s ease;
+    }
+    #love-message.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+    .hug-gif-wrap{
+      margin:22px auto 0;
+      max-width:280px;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 14px 40px #c8757840;
+      border:2px solid #e8c1ba;
+      opacity:0;
+      transform:scale(0.7) translateY(16px);
+      transition:opacity .45s ease,transform .45s ease;
+      pointer-events:none;
+      max-height:0;
+    }
+    .hug-gif-wrap.show{
+      opacity:1;
+      transform:scale(1) translateY(0);
+      max-height:320px;
+      pointer-events:auto;
+    }
+    .hug-gif-wrap img{
+      display:block;
+      width:100%;
+      height:auto;
+      vertical-align:middle;
+    }
+    .footnote{
+      font-size:11px;
+      color:#a28e84;
+      margin-top:25px;
+    }
+
+    /* Modal */
+    .modal{
+      position:fixed;
+      inset:0;
+      background:#241a1bdc;
+      backdrop-filter:blur(8px);
+      z-index:30;
+      display:none;
+      place-items:center;
+      padding:20px;
+      opacity:0;
+      transition:opacity .3s ease;
+    }
+    .modal.show{
+      display:grid;
+      opacity:1;
+    }
+    .modal-card{
+      max-width:560px;
+      width:100%;
+      background:#fffaf6;
+      border-radius:25px;
+      padding:28px;
+      position:relative;
+      text-align:center;
+      box-shadow:0 20px 70px #0004;
+      transform:scale(.92) translateY(12px);
+      transition:transform .35s ease;
+    }
+    .modal.show .modal-card{
+      transform:scale(1) translateY(0);
+    }
+    .close{
+      position:absolute;
+      right:15px;
+      top:12px;
+      border:0;
+      background:#f4e7e1;
+      border-radius:50%;
+      width:34px;
+      height:34px;
+      font-size:20px;
+      cursor:pointer;
+      color:var(--ink);
+      transition:transform .25s,background .25s;
+    }
+    .close:hover{
+      transform:rotate(90deg);
+      background:#ecd9d1;
+    }
+    .modal-date{
+      font-size:11px;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      color:var(--rose);
+      font-weight:700;
+    }
+    .modal-card h3{
+      font:600 30px "Playfair Display";
+      margin:10px 0;
+    }
+    .modal-card p{
+      color:var(--muted);
+      line-height:1.8;
+      font-size:14px;
+    }
+    .modal-visual{
+      margin:18px auto 0;
+      max-width:230px;
+      height:150px;
+      border-radius:15px;
+      background:linear-gradient(145deg,#f0d7cf,#c98782);
+      display:grid;
+      place-items:center;
+      color:white;
+      font-size:38px;
+      animation:pulse 2.5s ease-in-out infinite;
+    }
+
+    /* Снимка в прозореца на деня */
+    .modal-card{max-height:calc(100vh - 40px);overflow-y:auto}
+    .modal-visual.has-photo{
+      max-width:100%;
+      height:auto;
+      background:none;
+      animation:none;
+    }
+    .modal-visual img{
+      display:block;
+      max-width:100%;
+      max-height:50vh;
+      border-radius:15px;
+    }
+
+    /* Lightbox */
+    button.photo-slot{padding:0;width:100%;cursor:zoom-in;display:block}
+    .lightbox{position:fixed;inset:0;z-index:40;background:#140e0ff2;display:none}
+    .lightbox.show{display:block}
+    .lb-stage{position:absolute;inset:0;display:flex;overflow:auto;padding:60px 12px}
+    .lb-stage img{margin:auto;max-width:100%;max-height:100%;min-width:0;min-height:0;object-fit:contain;cursor:zoom-in}
+    .lb-stage.zoomed{padding:0}
+    .lb-stage.zoomed img{max-width:none;max-height:none;width:220%;flex-shrink:0;cursor:zoom-out}
+    .lb-btn{
+      position:absolute;width:44px;height:44px;border:0;border-radius:50%;
+      background:#00000080;color:#fff;font-size:28px;line-height:1;cursor:pointer;
+    }
+    .lb-btn:hover{background:var(--rose)}
+    .lb-close{top:12px;right:12px}
+    .lb-prev,.lb-next{top:50%;transform:translateY(-50%)}
+    .lb-prev{left:10px}
+    .lb-next{right:10px}
+    .lb-count{
+      position:absolute;bottom:16px;left:50%;transform:translateX(-50%);
+      color:#fff;font-size:13px;background:#00000080;padding:5px 14px;border-radius:99px;
+    }
+
+    /* Floating hearts from button */
+    .floating{
+      position:fixed;
+      z-index:9999;
+      pointer-events:none;
+      animation:floatUp 2.6s ease-out forwards;
+      will-change:transform,opacity;
+      line-height:1;
+    }
+    @keyframes floatUp{
+      0%{transform:translate(0,0) rotate(0deg) scale(1);opacity:1}
+      100%{transform:translate(var(--dx,0px), -280px) rotate(var(--rot,25deg)) scale(1.35);opacity:0}
+    }
+
+    /* Responsive */
+    @media(max-width:760px){
+      .navin{padding:12px 12px;gap:8px}
+      .navlinks{gap:10px;font-size:11px}
+      .brand{font-size:15px}
+      .music-btn{padding:7px 12px;font-size:11px}
+      .hero{min-height:620px}
+      .month-grid{grid-template-columns:1fr}
+      .photo-grid{grid-template-columns:repeat(2,1fr)}
+      .day{min-height:57px}
+      .month{padding:15px}
+    }
+    @media(max-width:420px){
+      .navlinks a:last-child{display:none}
+      .music-btn #music-label{display:none}
+      .music-btn{padding:8px 12px}
+      .digits{gap:6px}
+      .digit{padding:12px 3px}
+      .day{min-height:48px;font-size:11px}
+      .day .event-label{font-size:7px}
+      .photo-grid{grid-template-columns:1fr 1fr}
+    }
+  </style>
+</head>
+<body>
+
+<!-- Background floating hearts -->
+<div class="bg-hearts" id="bg-hearts" aria-hidden="true"></div>
+
+<nav>
+  <div class="navin">
+    <a class="brand" href="#top" data-scroll="top">♡ С любов към Едже</a>
+    <div class="nav-center">
+      <button type="button" class="music-btn" id="music-btn" aria-label="Пуск / Стоп на музиката">
+        <span class="icon" id="music-icon">▶</span>
+        <span id="music-label">Музика</span>
+      </button>
+    </div>
+    <div class="navlinks">
+      <a href="#moments" data-scroll="moments">Нашите моменти</a>
+      <a href="#gallery" data-scroll="gallery">Галерия</a>
+      <a href="#letter" data-scroll="letter">За теб</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Песента: сложи файла като music.mp3 до HTML файла -->
+<audio id="bg-music" src="music.mp3" preload="auto"></audio>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div class="eyebrow">✦ ИСМАИЛ & ЕДЖЕ · НАШЕТО НАЧАЛО ✦</div>
+    <h1>
+      <span>С любов към Едже ❤️</span>
+      Първият ни месец<br>с любов
+    </h1>
+    <div class="subtitle">
+      Запознахме се на <b>3 ноември в 21:34 ч.</b><br>
+      Заедно от <b style="color:var(--rose)">13 ноември 2026 г.</b>
+    </div>
+    <div class="timer">
+      <div class="timer-label">Времето, в което сме заедно</div>
+      <div class="digits">
+        <div class="digit"><strong id="days">00</strong><small>Дни</small></div>
+        <div class="digit"><strong id="hours">00</strong><small>Часа</small></div>
+        <div class="digit"><strong id="minutes">00</strong><small>Минути</small></div>
+        <div class="digit"><strong id="seconds">00</strong><small>Секунди</small></div>
+      </div>
+      <div class="met" id="met">Запознахме се на 3 ноември в 21:34 ч. ✨</div>
+    </div>
+    <a class="scroll" href="#moments">Разгледай нашите моменти ↓</a>
+  </div>
+</header>
+
+<section class="calendar-section" id="moments">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Нашето начало</div>
+      <h2>Нашите моменти</h2>
+      <p>Малки и големи мигове, които завинаги ще пазя в сърцето си. Натисни отбелязан ден, за да си припомним историята му.</p>
+    </div>
+    <div class="month-grid" id="calendars"></div>
+    <div class="calendar-note">Всеки специален ден пази своя малка история. ❤️</div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="gallery-section" id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Кадри от нашето начало</div>
+      <h2>Нашата галерия ❤️</h2>
+      <p>Всички наши снимки на едно място — спонтанните кадри, усмивките и малките моменти, които заслужават да бъдат запазени.</p>
+    </div>
+    <div class="photo-grid" id="photo-grid">
+    </div>
+  </div>
+</section>
+
+<section class="letter-section" id="letter">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">От сърце</div>
+      <h2>За теб, Едже ❤️</h2>
+    </div>
+    <article class="letter">
+      <div class="seal">♡</div>
+      <p>Любов моя, искам първо да ти благодаря, че те имам. Преди теб бях силно отчужден от всичко около себе си и се намирах в момент, в който се чувствах най-безпомощно – на дъното, без да виждам смисъл. Ти дойде точно тогава и за кратко време ме възроди. В мига, в който се запознахме, усетих как отново се появява тръпка и как всичко започва да придобива смисъл. Превърна ме в човек, за когото до преди няколко месеца можех само да мечтая.</p>
+      <p>Може би в началото и двамата сме си мислили, че е просто едно запознанство, но още първата ни вечер ти ми отвори сърцето си, довери ми се и ми сподели своя живот. Тогава усетих колко силно искам да съм до теб – да споделяме трудностите си и да ги решаваме заедно. И двамата имахме нужда от истинска, безусловна обич, а днес вече не мога да си представя живота си без теб.</p>
+      <p>Твоята усмивка, очите, миглите, бузите, жестовете ти и най-вече сърцето ти ми пълнят душата. До теб намирам спокойствие и уют, забравям за всичко наоколо и се чувствам най-щастливият човек на света. Всяка наша среща ми носи лекота и радост – винаги ни е забавно, винаги има какво да си кажем и какво да направим заедно.</p>
+      <p>Няма да забравя първия ни общ филм, вечерята, която сготвихме заедно, общото пазаруване, разходката из базара и поничките. Винаги ще съм до теб и ще направя всичко по силите си, за да се чувстваш най-обичаната и най-щастливата жена. Искам да сме заедно още дълги години – това е само началото ни. Обичам те и ще те обичам завинаги!</p>
+      <div class="sign"><span>Завинаги твой</span><span>♥</span></div>
+    </article>
+  </div>
+</section>
+
+<footer>
+  <div class="final-card">
+    <h2>Готова ли си за още много месеци и години заедно?</h2>
+    <button class="love-btn" id="hug">♥ Изпрати сърце / Прегръдка</button>
+    <div class="hug-gif-wrap" id="hug-gif">
+      <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMmh5d3I3NnNoeDFnZmNuMjRsNHVlN2MzZ3p1Zmo3eWQwMDB6anN4ayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/aKgRPWY706CTC/giphy.gif" alt="Прегръдка">
+    </div>
+    <div id="love-message">Това е само началото на нашата история ❤️</div>
+    <div class="footnote">Създадено с много любов към Едже ❤️</div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <button class="close" id="close" aria-label="Затвори">×</button>
+    <div class="modal-date" id="modal-date"></div>
+    <h3 id="modal-title"></h3>
+    <p id="modal-text"></p>
+    <div class="modal-visual" id="modal-icon">♡</div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Галерия">
+  <div class="lb-stage" id="lb-stage"><img id="lb-img" alt="Наша снимка"></div>
+  <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Затвори">×</button>
+  <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Предишна">‹</button>
+  <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Следваща">›</button>
+  <div class="lb-count" id="lb-count"></div>
+</div>
+
+<script>
+  /* ===== Events (calendar) ===== */
+  const events = [
+    {date:"2026-11-03", title:"Нашето запознанство", short:"Запознанство", icon:"💌", photo:"3-noemvri.jpg", text:"Запознахме се на 3 ноември в 21:34 ч. Първите ни редове и моментът, в който започна всичко."},
+    {date:"2026-11-13", title:"Началото на нашата история", short:"Заедно", icon:"❤️", photo:"13-noemvri.jpg", text:"Денят, в който станахме двойка. Началото на нашата връзка и на всички спомени, които тепърва ще създаваме."},
+    {date:"2026-11-21", title:"Първият ни общ филм, готвене и танц", short:"Уютна вечер", icon:"🎬", photo:"21-noemvri.jpg", text:"Уютна вечер у вас — първият ни общ филм, общото готвене и първия ни танц. Една вечер, изпълнена с домашен уют и смях."},
+    {date:"2026-11-27", title:"Първата ни среща в Разград", short:"Разград", icon:"🌷", photo:"27-noemvri.jpg", text:"Първата ни среща в Разград. Още един специален ден, който добавихме към нашата обща история."},
+    {date:"2026-12-04", title:"Разходка из базара", short:"Базарът", icon:"✨", photo:"4-dekemvri.jpg", text:"Разходката из базара, поничките, снимките пред катедралата и кадрите под светлините на базара. Един прекрасен ден заедно."}
+  ];
+
+  /* ===== Calendar builder ===== */
+  function makeCalendar(year, month) {
+    const names = ["Януари","Февруари","Март","Април","Май","Юни","Юли","Август","Септември","Октомври","Ноември","Декември"];
+    const first = new Date(year, month, 1);
+    const total = new Date(year, month + 1, 0).getDate();
+    const offset = (first.getDay() + 6) % 7;
+    let cells = Array(offset).fill('<div class="day empty"></div>');
+    for (let d = 1; d <= total; d++) {
+      const key = `${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      const ev = events.find(e => e.date === key);
+      cells.push(ev
+              ? `<button class="day event" data-date="${ev.date}"><span>${d}</span><span class="heart">♥</span><span class="event-label">${ev.short}</span></button>`
+              : `<div class="day"><span>${d}</span></div>`);
+    }
+    return `<div class="month">
+    <div class="month-title"><h3>${names[month]} ${year}</h3><span>♡ НАШИТЕ СПОМЕНИ</span></div>
+    <div class="week">${["Пн","Вт","Ср","Чт","Пт","Сб","Нд"].map(x => `<div>${x}</div>`).join("")}</div>
+    <div class="days">${cells.join("")}</div>
+  </div>`;
+  }
+  document.getElementById("calendars").innerHTML = makeCalendar(2026, 10) + makeCalendar(2026, 11);
+
+  /* ===== Photo gallery: snimka-1, snimka-2, snimka-3 ... ===== */
+  const photoGrid = document.getElementById("photo-grid");
+  const photos = [];
+  const extensions = ["jpg", "jpeg", "png", "JPG"];
+
+  function loadImage(src) {
+    return new Promise(resolve => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+  }
+
+  async function loadGallery() {
+    let missing = 0;
+    const found = [];
+    // спира след 5 поредни липсващи номера
+    for (let n = 1; missing < 5; n++) {
+      let img = null;
+      for (const ext of extensions) {
+        img = await loadImage(`snimka-${n}.${ext}`);
+        if (img) break;
+      }
+      if (!img) { missing++; continue; }
+      missing = 0;
+      img.alt = `Наша снимка ${n}`;
+      found.push(img);
+    }
+
+    // разбъркване на снимките (Fisher–Yates)
+    for (let i = found.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [found[i], found[j]] = [found[j], found[i]];
+    }
+
+    found.forEach((img, index) => {
+      photos.push(img.src);
+      const slot = document.createElement("button");
+      slot.type = "button";
+      slot.className = "photo-slot";
+      slot.setAttribute("aria-label", `Отвори снимка ${index + 1}`);
+      slot.appendChild(img);
+      slot.addEventListener("click", () => openPhoto(index));
+      photoGrid.appendChild(slot);
+    });
+  }
+
+  /* ===== Lightbox ===== */
+  const lightbox = document.getElementById("lightbox");
+  const lbStage = document.getElementById("lb-stage");
+  const lbImg = document.getElementById("lb-img");
+  const lbCount = document.getElementById("lb-count");
+  let current = 0;
+
+  function showPhoto(i) {
+    current = (i + photos.length) % photos.length;
+    lbStage.classList.remove("zoomed");
+    lbImg.src = photos[current];
+    lbCount.textContent = `${current + 1} / ${photos.length}`;
+  }
+  function openPhoto(i) {
+    showPhoto(i);
+    lightbox.classList.add("show");
+    document.body.style.overflow = "hidden";
+  }
+  function closePhoto() {
+    lightbox.classList.remove("show");
+    document.body.style.overflow = "";
+  }
+
+  document.getElementById("lb-close").onclick = closePhoto;
+  document.getElementById("lb-prev").onclick = () => showPhoto(current - 1);
+  document.getElementById("lb-next").onclick = () => showPhoto(current + 1);
+  lbStage.addEventListener("click", e => {
+    if (e.target !== lbImg) { closePhoto(); return; }
+    // натискане върху снимката: увеличи / намали
+    const r = lbImg.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    if (lbStage.classList.toggle("zoomed")) {
+      lbStage.scrollLeft = x * lbStage.scrollWidth - lbStage.clientWidth / 2;
+      lbStage.scrollTop = y * lbStage.scrollHeight - lbStage.clientHeight / 2;
+    }
+  });
+  document.addEventListener("keydown", e => {
+    if (!lightbox.classList.contains("show")) return;
+    if (e.key === "Escape") closePhoto();
+    if (e.key === "ArrowLeft") showPhoto(current - 1);
+    if (e.key === "ArrowRight") showPhoto(current + 1);
+  });
+
+  // плъзгане с пръст наляво / надясно
+  let touchStart = null;
+  lbStage.addEventListener("touchstart", e => {
+    touchStart = e.touches.length === 1 ? {x: e.touches[0].clientX, y: e.touches[0].clientY} : null;
+  }, {passive: true});
+  lbStage.addEventListener("touchend", e => {
+    if (!touchStart || lbStage.classList.contains("zoomed")) return;
+    if (window.visualViewport && window.visualViewport.scale > 1.05) return;
+    const dx = e.changedTouches[0].clientX - touchStart.x;
+    const dy = e.changedTouches[0].clientY - touchStart.y;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) showPhoto(current + (dx < 0 ? 1 : -1));
+    touchStart = null;
+  }, {passive: true});
+
+  loadGallery();
+
+  /* ===== Modal ===== */
+  function openEvent(ev) {
+    document.getElementById("modal-date").textContent = new Date(ev.date + "T12:00:00").toLocaleDateString("bg-BG", {day:"numeric", month:"long", year:"numeric"});
+    document.getElementById("modal-title").textContent = ev.title;
+    document.getElementById("modal-text").textContent = ev.text;
+    const visual = document.getElementById("modal-icon");
+    visual.classList.remove("has-photo");
+    visual.textContent = ev.icon;
+    if (ev.photo) {
+      const img = new Image();
+      img.alt = ev.title;
+      img.onload = () => {
+        // ако междувременно е отворен друг ден, не показвай старата снимка
+        if (document.getElementById("modal-title").textContent !== ev.title) return;
+        visual.classList.add("has-photo");
+        visual.replaceChildren(img);
+      };
+      img.src = ev.photo;
+    }
+    const modal = document.getElementById("modal");
+    modal.classList.add("show");
+  }
+  document.getElementById("calendars").addEventListener("click", e => {
+    const b = e.target.closest("[data-date]");
+    if (b) openEvent(events.find(x => x.date === b.dataset.date));
+  });
+  function closeModal() {
+    document.getElementById("modal").classList.remove("show");
+  }
+  document.getElementById("close").onclick = closeModal;
+  document.getElementById("modal").addEventListener("click", e => {
+    if (e.target.id === "modal") closeModal();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeModal();
+  });
+
+  /* ===== Live timer ===== */
+  const start = new Date(2026, 10, 13, 0, 0, 0);
+  const met = new Date(2026, 10, 3, 21, 34, 0);
+  function tick() {
+    let d = Math.max(0, Date.now() - start);
+    const day = Math.floor(d / 86400000); d %= 86400000;
+    const h = Math.floor(d / 3600000); d %= 3600000;
+    const m = Math.floor(d / 60000);
+    const s = Math.floor(d / 1000) % 60;
+    document.getElementById("days").textContent = day;
+    document.getElementById("hours").textContent = String(h).padStart(2, "0");
+    document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+    document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+    document.getElementById("met").textContent = `Запознахме се на 3 ноември в 21:34 ч. · ${Math.floor(Math.max(0, Date.now() - met) / 86400000)} дни ✨`;
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ===== Enhanced hug button + GIF ===== */
+  const hugBtn = document.getElementById("hug");
+  const loveMsg = document.getElementById("love-message");
+  const hugGif = document.getElementById("hug-gif");
+  const heartEmojis = ["❤️","💖","💕","💗","💓","💞","🥰","✨","🤎","💘","💝"];
+
+  hugBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    // Show GIF and message
+    hugGif.classList.add("show");
+    loveMsg.classList.add("show");
+
+    // Button pulse
+    hugBtn.classList.remove("pulse-once");
+    void hugBtn.offsetWidth;
+    hugBtn.classList.add("pulse-once");
+
+    // Burst of floating hearts
+    const rect = hugBtn.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+
+    for (let i = 0; i < 14; i++) {
+      const el = document.createElement("span");
+      el.className = "floating";
+      el.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      const dx = (Math.random() - 0.5) * 200;
+      const size = 18 + Math.random() * 24;
+      const rot = (Math.random() - 0.5) * 70;
+      el.style.left = cx + "px";
+      el.style.top = cy + "px";
+      el.style.fontSize = size + "px";
+      el.style.setProperty("--dx", dx + "px");
+      el.style.setProperty("--rot", rot + "deg");
+      el.style.animationDuration = (1.9 + Math.random() * 1.2) + "s";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+  });
+
+  /* ===== Music player ===== */
+  const audio = document.getElementById("bg-music");
+  const musicBtn = document.getElementById("music-btn");
+  const musicIcon = document.getElementById("music-icon");
+  const musicLabel = document.getElementById("music-label");
+  let musicReady = false;
+
+  function setMusicUI(playing) {
+    if (playing) {
+      musicBtn.classList.add("playing");
+      musicIcon.textContent = "⏸";
+      musicLabel.textContent = "Стоп";
+    } else {
+      musicBtn.classList.remove("playing");
+      musicIcon.textContent = "▶";
+      musicLabel.textContent = "Старт";
+    }
+  }
+
+  function playMusic() {
+    const p = audio.play();
+    if (p !== undefined) {
+      p.then(() => {
+        musicReady = true;
+        setMusicUI(true);
+      }).catch(() => {
+        // Autoplay blocked by browser — wait for user click
+        setMusicUI(false);
+      });
+    }
+  }
+
+  function stopMusic() {
+    audio.pause();
+    // Do not reset currentTime so resume continues; on ended we reset
+    setMusicUI(false);
+  }
+
+  musicBtn.addEventListener("click", () => {
+    if (audio.paused) {
+      playMusic();
+    } else {
+      stopMusic();
+    }
+  });
+
+  // When song ends — stop and wait for Start (no auto-restart / no loop)
+  audio.addEventListener("ended", () => {
+    audio.currentTime = 0;
+    setMusicUI(false);
+  });
+
+  // Try autoplay on page load
+  window.addEventListener("DOMContentLoaded", () => {
+    setMusicUI(false);
+    playMusic();
+  });
+
+  // Extra attempt after first user interaction if autoplay was blocked
+  document.addEventListener("click", function once() {
+    if (audio.paused && !musicReady) {
+      // only auto-start if user hasn't explicitly stopped yet and song hasn't ended naturally after play
+    }
+    document.removeEventListener("click", once);
+  }, { once: true });
+
+  /* ===== Soft continuous background hearts ===== */
+  const bg = document.getElementById("bg-hearts");
+  function spawnBgHeart() {
+    const h = document.createElement("span");
+    h.className = "bg-heart";
+    h.textContent = Math.random() > 0.6 ? "♡" : "♥";
+    h.style.left = Math.random() * 100 + "%";
+    h.style.fontSize = (10 + Math.random() * 16) + "px";
+    h.style.animationDuration = (9 + Math.random() * 12) + "s";
+    h.style.animationDelay = Math.random() * 2 + "s";
+    bg.appendChild(h);
+    setTimeout(() => h.remove(), 22000);
+  }
+  // initial batch
+  for (let i = 0; i < 12; i++) setTimeout(spawnBgHeart, i * 400);
+  // keep spawning gently
+  setInterval(spawnBgHeart, 1800);
+
+  /* ===== Reliable navigation scroll ===== */
+  document.querySelectorAll("[data-scroll]").forEach(link => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      const id = link.getAttribute("data-scroll");
+      const target = document.getElementById(id);
+      if (target) {
+        const navHeight = document.querySelector("nav").offsetHeight || 60;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - navHeight - 8;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+    });
+  });
+
+  /* Also make the scroll arrow work reliably */
+  const scrollArrow = document.querySelector(".scroll");
+  if (scrollArrow) {
+    scrollArrow.addEventListener("click", (e) => {
+      e.preventDefault();
+      const target = document.getElementById("moments");
+      if (target) {
+        const navHeight = document.querySelector("nav").offsetHeight || 60;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - navHeight - 8;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+    });
+  }
+</script>
+</body>
+</html>
